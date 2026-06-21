@@ -19,8 +19,15 @@ local buffer_setup = function(client)
     set_mapping('grw', '<cmd>lua vim.lsp.buf.workspace_symbol()<cr>')
     set_mapping('grr', '<cmd>lua vim.lsp.buf.rename()<cr>')
 
+    if client and client.server_capabilities.inlayHintProvider then
+        vim.lsp.inlay_hint.enable(true, { bufnr = 0 })
+    end
+
     vim.api.nvim_buf_set_option(0, 'omnifunc', 'v:lua.vim.lsp.omnifunc')
 end
+
+-- Muted inlay hints
+vim.api.nvim_set_hl(0, 'LspInlayHint', { fg = '#5c6370', italic = true })
 
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("lsp", { clear = true }),
@@ -95,5 +102,20 @@ vim.lsp.config.gopls = {
     on_attach = buffer_setup,
 }
 
-vim.lsp.config.zls = { capabilities = capabilities, on_attach = buffer_setup }
+vim.lsp.config.zls = {
+    capabilities = capabilities,
+    settings = {
+        zls = {
+            enable_build_on_save = true,
+            enable_inlay_hints = true,
+            inlay_hints_show_variable_type_hints = true,
+            inlay_hints_show_parameter_name = true,
+            inlay_hints_show_builtin = true,
+            inlay_hints_exclude_single_argument = true,
+            inlay_hints_hide_redundant_param_names = true,
+            inlay_hints_hide_redundant_param_names_last_token = true,
+        },
+    },
+    on_attach = buffer_setup,
+}
 vim.lsp.enable({'gopls', 'zls', 'pyright'})
