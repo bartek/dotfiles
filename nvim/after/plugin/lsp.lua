@@ -13,7 +13,7 @@ local buffer_setup = function(client)
     -- Hover
     set_mapping('K', '<cmd>lua vim.lsp.buf.hover()<cr>')
     -- References
-    set_mapping('grf', '<cmd>lua vim.lsp.buf.references()<cr>')
+    set_mapping('grf', '<cmd>Telescope lsp_references<cr>')
     -- Symbol Search
     set_mapping('grs', '<cmd>lua vim.lsp.buf.document_symbol()<cr>')
     set_mapping('grw', '<cmd>lua vim.lsp.buf.workspace_symbol()<cr>')
@@ -118,4 +118,20 @@ vim.lsp.config.zls = {
     },
     on_attach = buffer_setup,
 }
-vim.lsp.enable({'gopls', 'zls', 'pyright'})
+vim.lsp.config.lua_ls = {
+    capabilities = capabilities,
+    on_attach = buffer_setup,
+    settings = {
+        Lua = {
+            runtime = { version = 'LuaJIT' },
+            workspace = {
+                checkThirdParty = false,
+                library = { vim.env.VIMRUNTIME },
+            },
+            diagnostics = { globals = { 'vim' } },
+            telemetry = { enable = false },
+        },
+    },
+}
+
+vim.lsp.enable({'gopls', 'zls', 'pyright', 'lua_ls'})
