@@ -8,13 +8,9 @@ brew bundle
 # copy/clean dotfiles to appropriate places
 make
 
-# setup vim-plug
-sh -c 'curl -fLo "${XDG_DATA_HOME:-$HOME/.local/share}"/nvim/site/autoload/plug.vim --create-dirs \
-       https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
-
-
-# open neovim and install all plugins
-:PlugInstall
+# open neovim: lazy.nvim bootstraps itself and installs the plugins
+# pinned in nvim/lazy-lock.json. Or headless:
+nvim --headless "+Lazy! restore" +qa
 ```
 
 Download relevant nerdfont (JetBrains Mono SemiBold)
