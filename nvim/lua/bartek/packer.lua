@@ -54,6 +54,16 @@ local function packer_startup()
     end
   }
 
+  -- pi-link transport + annotation threads with pi agents
+  use {
+    "~/workspace/piannotate.nvim",
+    requires = { "~/workspace/pilink.nvim" },
+    config = function()
+      require("pilink").setup({})
+      require("piannotate").setup({}) -- mode = "immediate" (default) | "review"
+    end
+  }
+
   -- autocomplete and lsp support
   use 'hrsh7th/cmp-buffer'
   use 'hrsh7th/cmp-path'
