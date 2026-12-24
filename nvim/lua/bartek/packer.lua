@@ -55,10 +55,17 @@ local function packer_startup()
   }
 
   -- pi-link transport + annotation threads with pi agents
+  -- both live as subdirs of one repo; add them to rtp and source their
+  -- plugin/ files by hand (packer's `rtp` option is applied too late for that)
   use {
-    "~/workspace/piannotate.nvim",
-    requires = { "~/workspace/pilink.nvim" },
+    "bartek/nvim-plugins",
     config = function()
+      local root = packer_plugins["nvim-plugins"].path
+      for _, name in ipairs({ "pilink", "piannotate" }) do
+        local dir = root .. "/" .. name .. ".nvim"
+        vim.opt.runtimepath:append(dir)
+        vim.cmd.source(dir .. "/plugin/" .. name .. ".lua")
+      end
       require("pilink").setup({})
       require("piannotate").setup({}) -- mode = "immediate" (default) | "review"
     end
