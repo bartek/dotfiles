@@ -1,6 +1,7 @@
 # Applications
+cask "ghostty"
 cask "karabiner-elements"
-cask "kitty"
+cask "rex-app"
 cask "ngrok"
 
 
@@ -22,5 +23,4 @@ brew "nvm"
 brew "ripgrep"
 brew "romkatv/powerlevel10k/powerlevel10k"
 brew "the_silver_searcher"
-brew "tig"
 brew "wget"
