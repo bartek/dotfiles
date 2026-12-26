@@ -5,6 +5,9 @@
 # the way (e.g. pi created its own settings.json before the first sync), it is
 # left untouched and make fails, listing it. `make force` moves each one to
 # <name>.bak.<timestamp> and links the dotfiles version instead.
+#
+# `make` also installs the keyboard-remap LaunchAgent and applies the key
+# mapping (see util/keyboard-remap).
 
 LINKS := \
 	zsh/zshrc:.zshrc \
@@ -21,7 +24,13 @@ LINKS := \
 
 FORCE ?=
 
-all: sync
+# Copied rather than linked: launchd can refuse symlinked agent plists.
+AGENT     := com.bartek.keyboard-remap
+AGENT_SRC := $(CURDIR)/launchd/$(AGENT).plist
+AGENT_DST := $(HOME)/Library/LaunchAgents/$(AGENT).plist
+GUI       := gui/$(shell id -u)
+
+all: sync keyboard
 
 sync:
 	@skipped=""; stamp=$$(date +%Y%m%d%H%M%S); \
@@ -44,10 +53,26 @@ sync:
 	fi
 
 force:
-	@$(MAKE) --no-print-directory sync FORCE=1
+	@$(MAKE) --no-print-directory all FORCE=1
 
-# Remove only symlinks that point back into this repo.
+# Install/refresh the LaunchAgent (only when the plist changed), then apply the
+# mapping now. Needs sync first for ~/.bin/keyboard-remap.
+keyboard: sync
+	@if ! cmp -s "$(AGENT_SRC)" "$(AGENT_DST)"; then \
+		mkdir -p "$(dir $(AGENT_DST))"; \
+		launchctl bootout $(GUI)/$(AGENT) 2>/dev/null || true; \
+		cp "$(AGENT_SRC)" "$(AGENT_DST)" && echo "copy  $(AGENT_DST)"; \
+		launchctl bootstrap $(GUI) "$(AGENT_DST)"; \
+	fi
+	@"$(HOME)/.bin/keyboard-remap"
+
+# Remove only symlinks that point back into this repo, and the LaunchAgent.
+# Active key mappings stay until reboot.
 clean:
+	@if [ -e "$(AGENT_DST)" ]; then \
+		launchctl bootout $(GUI)/$(AGENT) 2>/dev/null || true; \
+		rm "$(AGENT_DST)" && echo "rm    $(AGENT_DST)"; \
+	fi
 	@for pair in $(LINKS); do \
 		src="$(CURDIR)/$${pair%%:*}"; dst="$(HOME)/$${pair#*:}"; \
 		if [ -L "$$dst" ] && [ "$$(readlink "$$dst")" = "$$src" ]; then \
@@ -55,4 +80,4 @@ clean:
 		fi; \
 	done
 
-.PHONY: all clean sync force
+.PHONY: all clean sync force keyboard

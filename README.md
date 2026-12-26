@@ -9,6 +9,8 @@ brew bundle
 # Run this BEFORE starting pi, nvim, etc. for the first time: if an app has
 # already created its own config file, make fails and lists it. Check it, then
 # `make force` moves it to <name>.bak.<timestamp> and links the dotfiles one.
+# Also installs a LaunchAgent that applies util/keyboard-remap at login
+# (hidutil key mappings, e.g. Caps Lock -> Escape).
 make
 
 # open neovim: lazy.nvim bootstraps itself and installs the plugins

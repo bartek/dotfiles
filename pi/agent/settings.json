@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.12.0",
   "defaultProvider": "claude-bridge",
   "defaultModel": "claude-opus-5-5",
   "defaultThinkingLevel": "high",
@@ -13,6 +13,7 @@
   "theme": "dark",
   "hideThinkingBlock": true,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-link\",\"scope\":\"user\"}": "0.7.2"
+    "{\"source\":\"npm:pi-link\",\"scope\":\"user\"}": "0.8.0",
+    "{\"source\":\"npm:pi-match-rules\",\"scope\":\"user\"}": "0.9.0"
   }
 }
