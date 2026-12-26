@@ -45,7 +45,7 @@ opt.showmode=false
 opt.signcolumn='yes'
 opt.foldlevel=99
 opt.foldmethod='expr'
-opt.foldexpr = "nvim_treesitter#foldexpr()"
+opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 opt.foldminlines=1
 opt.foldnestmax=3
 

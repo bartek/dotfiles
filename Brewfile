@@ -25,4 +25,5 @@ brew "nvm"
 brew "ripgrep"
 brew "powerlevel10k"
 brew "the_silver_searcher"
+brew "tree-sitter-cli" # nvim-treesitter compiles parsers with it
 brew "wget"
