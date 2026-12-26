@@ -8,6 +8,7 @@ cask "ngrok"
 # Packages
 brew "awscli"
 brew "bat"
+brew "direnv"
 brew "tmux"
 brew "docker"
 brew "fzf"

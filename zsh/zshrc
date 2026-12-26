@@ -65,20 +65,24 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
 # direnv
-eval "$(direnv hook zsh)"
-export DIRENV_LOG_FORMAT= # Make direnv quiet
+if command -v direnv >/dev/null; then
+  eval "$(direnv hook zsh)"
+  export DIRENV_LOG_FORMAT= # Make direnv quiet
+fi
 
 # fuzzy finding
-export PATH="$PATH:$HOME/bin/fzf-zsh-plugin/bin"
-source $HOME/bin/fzf-zsh-plugin/fzf-zsh-plugin.plugin.zsh
+if [ -f "$HOME/bin/fzf-zsh-plugin/fzf-zsh-plugin.plugin.zsh" ]; then
+  export PATH="$PATH:$HOME/bin/fzf-zsh-plugin/bin"
+  source "$HOME/bin/fzf-zsh-plugin/fzf-zsh-plugin.plugin.zsh"
+fi
 
 # golang
-export PATH="$PATH:$(go env GOPATH)/bin"
+command -v go >/dev/null && export PATH="$PATH:$(go env GOPATH)/bin"
 
 # java
-source "$HOME/.sdkman/bin/sdkman-init.sh"
+[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 # Disable globbing for URLs in curl commands
 setopt nonomatch
 
-export PATH="$PATH:/Users/bartek/.local/bin"
+export PATH="$PATH:$HOME/.local/bin"
