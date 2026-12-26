@@ -1,0 +1,45 @@
+#!/bin/sh
+# Per-keyboard key remapping with hidutil (built into macOS, needs no extra
+# permissions). Mappings reset on reboot, so the LaunchAgent in
+# launchd/com.bartek.keyboard-remap.plist re-runs this at login; `make` installs
+# it and applies the mapping right away.
+#
+# Find a keyboard's IDs with `hidutil list`, then match it with
+#   --matching '{"VendorID":0x...,"ProductID":0x...}'
+# Key codes are 0x700000000 + the HID usage ID, see
+# https://developer.apple.com/library/archive/technotes/tn2450/_index.html
+set -eu
+
+CAPS_LOCK=0x700000039
+ESCAPE=0x700000029
+# LEFT_CTRL=0x7000000E0
+# LEFT_ALT=0x7000000E2   # Option
+
+# map <src> <dst>: one UserKeyMapping entry.
+map() {
+	printf '{"HIDKeyboardModifierMappingSrc":%s,"HIDKeyboardModifierMappingDst":%s}' "$1" "$2"
+}
+
+# remap <matching json> <entry>...: replace the mapping of matching keyboards.
+remap() {
+	matching=$1
+	shift
+	entries=$(IFS=,; echo "$*")
+	/usr/bin/hidutil property --matching "$matching" \
+		--set "{\"UserKeyMapping\":[$entries]}" >/dev/null
+}
+
+# Built-in keyboard. It reports VendorID/ProductID 0x0, so match on Built-In
+# plus the keyboard usage (Generic Desktop / Keyboard) instead.
+remap '{"Built-In":true,"PrimaryUsagePage":1,"PrimaryUsage":6}' \
+	"$(map $CAPS_LOCK $ESCAPE)"
+
+# Key repeat for all keyboards, in milliseconds. These match the fastest System
+# Settings slider positions (macOS defaults: 500 and 83); lower is faster.
+REPEAT_DELAY_MS=225 # hold time before repeating starts
+REPEAT_RATE_MS=30   # time between repeats
+
+/usr/bin/hidutil property --set "{
+	\"HIDInitialKeyRepeat\":$((REPEAT_DELAY_MS * 1000000)),
+	\"HIDKeyRepeat\":$((REPEAT_RATE_MS * 1000000))
+}" >/dev/null
