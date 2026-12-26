@@ -13,7 +13,10 @@ set -eu
 CAPS_LOCK=0x700000039
 ESCAPE=0x700000029
 # LEFT_CTRL=0x7000000E0
-# LEFT_ALT=0x7000000E2   # Option
+LEFT_ALT=0x7000000E2  # Option
+LEFT_GUI=0x7000000E3  # Command / Windows key
+RIGHT_ALT=0x7000000E6
+RIGHT_GUI=0x7000000E7
 
 # map <src> <dst>: one UserKeyMapping entry.
 map() {
@@ -33,6 +36,14 @@ remap() {
 # plus the keyboard usage (Generic Desktop / Keyboard) instead.
 remap '{"Built-In":true,"PrimaryUsagePage":1,"PrimaryUsage":6}' \
 	"$(map $CAPS_LOCK $ESCAPE)"
+
+# HyperX Alloy Origins (PC layout: Ctrl, Win, Alt). Put Command on Alt, next to
+# the space bar like on a Mac keyboard, and Option on the Windows key.
+remap '{"VendorID":0x951,"ProductID":0x16e5}' \
+	"$(map $CAPS_LOCK $ESCAPE)" \
+	"$(map $LEFT_ALT $LEFT_GUI)" \
+	"$(map $LEFT_GUI $LEFT_ALT)" \
+	"$(map $RIGHT_ALT $RIGHT_GUI)"
 
 # Key repeat for all keyboards, in milliseconds. These match the fastest System
 # Settings slider positions (macOS defaults: 500 and 83); lower is faster.
