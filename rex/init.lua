@@ -1,4 +1,4 @@
--- Rex config, ported from my Ghostty config.
+-- Rex config
 -- Docs: https://docs.superlogical.com/rex/docs/customize/config
 --
 -- Rex doesn't watch this file. After editing, press cmd+s>r (or run

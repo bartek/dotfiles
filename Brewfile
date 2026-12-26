@@ -1,5 +1,4 @@
 # Applications
-cask "ghostty"
 cask "karabiner-elements"
 cask "rex-app"
 cask "ngrok"
