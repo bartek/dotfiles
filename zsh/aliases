@@ -1,4 +1,3 @@
-alias vim="/opt/homebrew/bin/nvim"
 alias bt="go test -coverprofile=coverage.out -race ./..."
 alias cdr='cd $(git rev-parse --show-toplevel || echo ".")'
 alias cv="go tool cover -html=coverage.out"

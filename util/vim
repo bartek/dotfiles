@@ -1,0 +1,3 @@
+#!/bin/sh
+# `vim` everywhere (EDITOR, scripts, git) runs Neovim.
+exec nvim "$@"
