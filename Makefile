@@ -1,8 +1,10 @@
 # Symlink dotfiles into $HOME.
 #
 # Each entry is <path in repo>:<path relative to $HOME>. `make sync` creates
-# missing links, leaves correct ones alone, and warns (without touching
-# anything) when a real file is already in the way. Move it aside and re-run.
+# missing links and leaves correct ones alone. If something else is already in
+# the way (e.g. pi created its own settings.json before the first sync), it is
+# left untouched and make fails, listing it. `make force` moves each one to
+# <name>.bak.<timestamp> and links the dotfiles version instead.
 
 LINKS := \
 	zsh/zshrc:.zshrc \
@@ -17,19 +19,32 @@ LINKS := \
 	pi/agent/mcp.json:.pi/agent/mcp.json \
 	$(foreach f,$(wildcard util/*),$(f):.bin/$(notdir $(f)))
 
+FORCE ?=
+
 all: sync
 
 sync:
-	@for pair in $(LINKS); do \
+	@skipped=""; stamp=$$(date +%Y%m%d%H%M%S); \
+	for pair in $(LINKS); do \
 		src="$(CURDIR)/$${pair%%:*}"; dst="$(HOME)/$${pair#*:}"; \
 		if [ -L "$$dst" ] && [ "$$(readlink "$$dst")" = "$$src" ]; then \
 			continue; \
 		elif [ -e "$$dst" ] || [ -L "$$dst" ]; then \
-			echo "skip  $$dst (exists, not linked to dotfiles)"; \
-		else \
-			mkdir -p "$$(dirname "$$dst")" && ln -s "$$src" "$$dst" && echo "link  $$dst -> $$src"; \
+			if [ -n "$(FORCE)" ]; then \
+				mv "$$dst" "$$dst.bak.$$stamp" && echo "bak   $$dst -> $$dst.bak.$$stamp"; \
+			else \
+				skipped="$$skipped\n  $$dst"; continue; \
+			fi; \
 		fi; \
-	done
+		mkdir -p "$$(dirname "$$dst")" && ln -s "$$src" "$$dst" && echo "link  $$dst -> $$src"; \
+	done; \
+	if [ -n "$$skipped" ]; then \
+		printf "\nNOT LINKED, something else is already there:$$skipped\n\nInspect them, then run 'make force' to back them up and link.\n" >&2; \
+		exit 1; \
+	fi
+
+force:
+	@$(MAKE) --no-print-directory sync FORCE=1
 
 # Remove only symlinks that point back into this repo.
 clean:
@@ -40,4 +55,4 @@ clean:
 		fi; \
 	done
 
-.PHONY: all clean sync
+.PHONY: all clean sync force

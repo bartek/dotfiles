@@ -6,8 +6,9 @@ My dotfiles, largely a work in progress.
 brew bundle
 
 # symlink dotfiles into $HOME (safe to re-run; `make clean` removes the links).
-# Anything already in the way is reported as "skip" and left alone:
-# move it aside and run `make` again.
+# Run this BEFORE starting pi, nvim, etc. for the first time: if an app has
+# already created its own config file, make fails and lists it. Check it, then
+# `make force` moves it to <name>.bak.<timestamp> and links the dotfiles one.
 make
 
 # open neovim: lazy.nvim bootstraps itself and installs the plugins
