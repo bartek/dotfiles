@@ -86,3 +86,6 @@ command -v go >/dev/null && export PATH="$PATH:$(go env GOPATH)/bin"
 setopt nonomatch
 
 export PATH="$PATH:$HOME/.local/bin"
+
+# pi (managed install; the launcher adds its own node to PATH)
+[ -d "$HOME/.pi/agent/bin" ] && export PATH="$HOME/.pi/agent/bin:$PATH"
