@@ -24,9 +24,10 @@ npm install -g @earendil-works/pi-coding-agent
 pi   # then /login, and authorize MCP servers as prompted
 ```
 
+Rex: `rex/init.lua` is linked to `~/.config/rex`. Font, theme and other app
+settings can't live in the config file yet, so after the first launch press
+`cmd+s` then `r` (or run "Apply Dotfiles Settings" from the command palette).
+
 Not tracked (machine-local / secrets): `~/.zshrc.local`, `~/.pi/agent/auth.json`,
 `~/.pi/agent/mcp-auth.json`, `~/.pi/agent/trust.json`, `~/.pi/agent/sessions`.
 
-Download relevant nerdfont (JetBrains Mono SemiBold)
-
-https://github.com/ryanoasis/nerd-fonts/tree/master/patched-fonts/JetBrainsMono/Ligatures/SemiBold

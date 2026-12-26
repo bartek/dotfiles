@@ -4,6 +4,9 @@ cask "karabiner-elements"
 cask "rex-app"
 cask "ngrok"
 
+# Fonts
+cask "font-ioskeley-mono"
+
 
 # Packages
 brew "awscli"

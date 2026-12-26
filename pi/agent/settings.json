@@ -1,0 +1,18 @@
+{
+  "lastChangelogVersion": "1.10.0",
+  "defaultProvider": "claude-bridge",
+  "defaultModel": "claude-opus-5-5",
+  "defaultThinkingLevel": "high",
+  "packages": [
+    "npm:pi-claude-bridge",
+    "npm:pi-usage",
+    "npm:pi-match-rules",
+    "npm:@jordyvanvorselen/pi-claude-rules",
+    "npm:pi-link"
+  ],
+  "theme": "dark",
+  "hideThinkingBlock": true,
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-link\",\"scope\":\"user\"}": "0.7.2"
+  }
+}

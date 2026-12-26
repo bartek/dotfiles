@@ -1,0 +1,6 @@
+# Used to store local connector and system configuration
+localcfg
+# Used for storing local logs
+locallogs
+
+**/.claude/settings.local.json

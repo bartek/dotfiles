@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "atolio": {
+      "url": "https://search.atolio.team/api/mcp"
+    },
+    "linear": {
+      "url": "https://mcp.linear.app/mcp/readonly"
+    },
+    "axiom": {
+      "url": "https://mcp.axiom.co/mcp"
+    },
+    "tokonoma": {
+      "url": "https://mcp.tokonoma.atolio.team/mcp"
+    },
+    "atolio-local": {
+      "url": "https://local.atolio.team:8443/api/mcp"
+    }
+  }
+}

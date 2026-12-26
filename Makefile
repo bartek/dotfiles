@@ -12,6 +12,7 @@ LINKS := \
 	gitconfig:.gitconfig \
 	gitignore_global:.gitignore \
 	nvim:.config/nvim \
+	rex:.config/rex \
 	pi/agent/settings.json:.pi/agent/settings.json \
 	pi/agent/mcp.json:.pi/agent/mcp.json \
 	$(foreach f,$(wildcard util/*),$(f):.bin/$(notdir $(f)))
