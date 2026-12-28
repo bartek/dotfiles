@@ -1,8 +1,9 @@
 #!/bin/sh
 # Per-keyboard key remapping with hidutil (built into macOS, needs no extra
-# permissions). Mappings reset on reboot, so the LaunchAgent in
-# launchd/com.bartek.keyboard-remap.plist re-runs this at login; `make` installs
-# it and applies the mapping right away.
+# permissions). Mappings only apply to devices attached when this runs and reset
+# on reboot, so the LaunchAgent in launchd/com.bartek.keyboard-remap.plist
+# re-runs this at login and whenever a keyboard attaches; `make` installs it and
+# applies the mapping right away.
 #
 # Find a keyboard's IDs with `hidutil list`, then match it with
 #   --matching '{"VendorID":0x...,"ProductID":0x...}'

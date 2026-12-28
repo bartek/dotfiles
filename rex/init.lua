@@ -17,9 +17,8 @@ local settings = {
   -- font-family / font-size (font: `brew install --cask font-ioskeley-mono`)
   { "client.setting.terminal.typography.font", { value = "Ioskeley Mono" } },
   { "client.setting.terminal.typography.size", { value = 12 } },
-  -- theme = tokyonight (always dark, like Ghostty with a single theme)
+  -- always dark (theme itself is picked in Settings)
   { "client.setting.interface.appearance.scheme", { value = "dark" } },
-  { "client.theme.change", { name = "tokyonight" } },
   -- window-colorspace = display-p3
   { "client.setting.terminal.colors.display_p3", { value = true } },
   -- copy-on-select = clipboard

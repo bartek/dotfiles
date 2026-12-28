@@ -29,6 +29,9 @@ AGENT     := com.bartek.keyboard-remap
 AGENT_SRC := $(CURDIR)/launchd/$(AGENT).plist
 AGENT_DST := $(HOME)/Library/LaunchAgents/$(AGENT).plist
 GUI       := gui/$(shell id -u)
+# Compiled helper the agent runs, see launchd/keyboard-remap-agent.c.
+HELPER_SRC := $(CURDIR)/launchd/keyboard-remap-agent.c
+HELPER     := $(HOME)/.bin/keyboard-remap-agent
 
 all: sync keyboard
 
@@ -55,9 +58,14 @@ sync:
 force:
 	@$(MAKE) --no-print-directory all FORCE=1
 
+# Needs the Xcode Command Line Tools (xcode-select --install).
+$(HELPER): $(HELPER_SRC)
+	@mkdir -p "$(dir $@)"
+	cc -O2 -Wall -o "$@" "$<"
+
 # Install/refresh the LaunchAgent (only when the plist changed), then apply the
 # mapping now. Needs sync first for ~/.bin/keyboard-remap.
-keyboard: sync
+keyboard: sync $(HELPER)
 	@if ! cmp -s "$(AGENT_SRC)" "$(AGENT_DST)"; then \
 		mkdir -p "$(dir $(AGENT_DST))"; \
 		launchctl bootout $(GUI)/$(AGENT) 2>/dev/null || true; \
@@ -73,6 +81,7 @@ clean:
 		launchctl bootout $(GUI)/$(AGENT) 2>/dev/null || true; \
 		rm "$(AGENT_DST)" && echo "rm    $(AGENT_DST)"; \
 	fi
+	@if [ -e "$(HELPER)" ]; then rm "$(HELPER)" && echo "rm    $(HELPER)"; fi
 	@for pair in $(LINKS); do \
 		src="$(CURDIR)/$${pair%%:*}"; dst="$(HOME)/$${pair#*:}"; \
 		if [ -L "$$dst" ] && [ "$$(readlink "$$dst")" = "$$src" ]; then \
